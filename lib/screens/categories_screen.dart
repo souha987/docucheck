@@ -105,7 +105,7 @@ class _CategoriesScreenState extends State<CategoriesScreen> {
               width: 52,
               height: 52,
               decoration: BoxDecoration(
-                color: Color(cat.colorValue).withOpacity(0.15),
+                color: Color(cat.colorValue).withValues(alpha: 0.15),
                 borderRadius: BorderRadius.circular(14),
               ),
               child: Icon(
@@ -191,7 +191,7 @@ class _CategoriesScreenState extends State<CategoriesScreen> {
                           width: 48,
                           height: 48,
                           decoration: BoxDecoration(
-                            color: const Color(0xFF5BA848).withOpacity(0.1),
+                            color: const Color(0xFF5BA848).withValues(alpha: 0.1),
                             borderRadius: BorderRadius.circular(10),
                           ),
                           child: const Icon(Icons.description, color: Color(0xFF5BA848)),
@@ -269,7 +269,7 @@ class _CategoriesScreenState extends State<CategoriesScreen> {
                               ? Border.all(color: Colors.white, width: 3)
                               : null,
                           boxShadow: isSelected
-                              ? [BoxShadow(color: color.withOpacity(0.4), blurRadius: 8)]
+                              ? [BoxShadow(color: color.withValues(alpha: 0.4), blurRadius: 8)]
                               : null,
                         ),
                         child: isSelected
@@ -295,7 +295,7 @@ class _CategoriesScreenState extends State<CategoriesScreen> {
                 docProvider.addCategory(CategoryModel(
                   id: DateTime.now().millisecondsSinceEpoch.toString(),
                   name: nameController.text,
-                  colorValue: selectedColor.value,
+                  colorValue: selectedColor.toARGB32(),
                   createdAt: DateTime.now(),
                 ));
                 Navigator.of(context).pop();

@@ -116,7 +116,7 @@ class _HomeScreenState extends State<HomeScreen> {
           selectedIndex: _currentIndex,
           onDestinationSelected: (index) => setState(() => _currentIndex = index),
           backgroundColor: Colors.white,
-          indicatorColor: const Color(0xFF5BA848).withOpacity(0.2),
+          indicatorColor: const Color(0xFF5BA848).withValues(alpha: 0.2),
           destinations: [
             NavigationDestination(
               icon: const Icon(Icons.home_outlined, color: Color(0xFF1E5F74)),
@@ -335,9 +335,9 @@ class _HomeScreenState extends State<HomeScreen> {
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: color.withOpacity(0.1),
+        color: color.withValues(alpha: 0.1),
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: color.withOpacity(0.2)),
+        border: Border.all(color: color.withValues(alpha: 0.2)),
       ),
       child: Column(
         children: [
@@ -355,7 +355,7 @@ class _HomeScreenState extends State<HomeScreen> {
           const SizedBox(height: 4),
           Text(
             label,
-            style: TextStyle(fontSize: 12, color: color.withOpacity(0.8)),
+            style: TextStyle(fontSize: 12, color: color.withValues(alpha: 0.8)),
             textAlign: TextAlign.center,
           ),
         ],
@@ -377,9 +377,9 @@ class _HomeScreenState extends State<HomeScreen> {
         margin: const EdgeInsets.only(right: 12),
         padding: const EdgeInsets.all(12),
         decoration: BoxDecoration(
-          color: Color(cat.colorValue).withOpacity(0.15),
+          color: Color(cat.colorValue).withValues(alpha: 0.15),
           borderRadius: BorderRadius.circular(16),
-          border: Border.all(color: Color(cat.colorValue).withOpacity(0.3)),
+          border: Border.all(color: Color(cat.colorValue).withValues(alpha: 0.3)),
         ),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
@@ -404,7 +404,7 @@ class _HomeScreenState extends State<HomeScreen> {
               '$count',
               style: TextStyle(
                 fontSize: 12,
-                color: Color(cat.colorValue).withOpacity(0.7),
+                color: Color(cat.colorValue).withValues(alpha: 0.7),
               ),
             ),
           ],
@@ -438,8 +438,8 @@ class _HomeScreenState extends State<HomeScreen> {
           height: 56,
           decoration: BoxDecoration(
             color: isExpiringSoon
-                ? const Color(0xFFE67E22).withOpacity(0.1)
-                : const Color(0xFF5BA848).withOpacity(0.1),
+                ? const Color(0xFFE67E22).withValues(alpha: 0.1)
+                : const Color(0xFF5BA848).withValues(alpha: 0.1),
             borderRadius: BorderRadius.circular(12),
           ),
           child: Icon(

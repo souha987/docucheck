@@ -273,14 +273,14 @@ class _AddDocumentScreenState extends State<AddDocumentScreen> {
                 decoration: BoxDecoration(
                   gradient: LinearGradient(
                     colors: [
-                      const Color(0xFF1E5F74).withOpacity(0.08),
-                      const Color(0xFF5BA848).withOpacity(0.08),
+                      const Color(0xFF1E5F74).withValues(alpha: 0.08),
+                      const Color(0xFF5BA848).withValues(alpha: 0.08),
                     ],
                     begin: Alignment.topLeft,
                     end: Alignment.bottomRight,
                   ),
                   borderRadius: BorderRadius.circular(16),
-                  border: Border.all(color: const Color(0xFF5BA848).withOpacity(0.3)),
+                  border: Border.all(color: const Color(0xFF5BA848).withValues(alpha: 0.3)),
                 ),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -441,7 +441,7 @@ class _AddDocumentScreenState extends State<AddDocumentScreen> {
                   return ChoiceChip(
                     label: Text(cat.name),
                     selected: isSelected,
-                    selectedColor: Color(cat.colorValue).withOpacity(0.2),
+                    selectedColor: Color(cat.colorValue).withValues(alpha: 0.2),
                     backgroundColor: Colors.grey.shade100,
                     labelStyle: TextStyle(
                       color: isSelected ? Color(cat.colorValue) : Colors.grey.shade700,
@@ -573,7 +573,7 @@ class _AddDocumentScreenState extends State<AddDocumentScreen> {
         child: Container(
           padding: const EdgeInsets.symmetric(vertical: 12),
           decoration: BoxDecoration(
-            color: isSelected ? color.withOpacity(0.15) : Colors.grey.shade100,
+            color: isSelected ? color.withValues(alpha: 0.15) : Colors.grey.shade100,
             borderRadius: BorderRadius.circular(12),
             border: Border.all(
               color: isSelected ? color : Colors.transparent,

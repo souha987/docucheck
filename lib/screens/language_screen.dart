@@ -153,7 +153,7 @@ class LanguageScreen extends StatelessWidget {
         duration: const Duration(milliseconds: 300),
         padding: const EdgeInsets.all(20),
         decoration: BoxDecoration(
-          color: isSelected ? const Color(0xFF5BA848).withOpacity(0.1) : Colors.grey.shade50,
+          color: isSelected ? const Color(0xFF5BA848).withValues(alpha: 0.1) : Colors.grey.shade50,
           border: Border.all(
             color: isSelected ? const Color(0xFF5BA848) : Colors.grey.shade200,
             width: 2,

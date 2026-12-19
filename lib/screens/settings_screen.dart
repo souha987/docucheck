@@ -61,7 +61,7 @@ class SettingsScreen extends StatelessWidget {
                   width: 44,
                   height: 44,
                   decoration: BoxDecoration(
-                    color: const Color(0xFF5BA848).withOpacity(0.1),
+                    color: const Color(0xFF5BA848).withValues(alpha: 0.1),
                     borderRadius: BorderRadius.circular(12),
                   ),
                   child: const Icon(Icons.language, color: Color(0xFF5BA848)),

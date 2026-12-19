@@ -65,7 +65,6 @@ class DocuCheckApp extends StatelessWidget {
                 secondary: const Color(0xFF1E5F74),
                 tertiary: const Color(0xFF2E9CBC),
                 surface: const Color(0xFFF5F5F5),
-                background: Colors.white,
               ),
               scaffoldBackgroundColor: Colors.white,
               appBarTheme: const AppBarTheme(

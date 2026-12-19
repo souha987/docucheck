@@ -126,7 +126,7 @@ class AlertsScreen extends StatelessWidget {
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(16),
         side: BorderSide(
-          color: isExpired ? Colors.red.withOpacity(0.3) : const Color(0xFFE67E22).withOpacity(0.3),
+          color: isExpired ? Colors.red.withValues(alpha: 0.3) : const Color(0xFFE67E22).withValues(alpha: 0.3),
           width: 1,
         ),
       ),
@@ -136,7 +136,7 @@ class AlertsScreen extends StatelessWidget {
           width: 52,
           height: 52,
           decoration: BoxDecoration(
-            color: isExpired ? Colors.red.withOpacity(0.1) : const Color(0xFFE67E22).withOpacity(0.1),
+            color: isExpired ? Colors.red.withValues(alpha: 0.1) : const Color(0xFFE67E22).withValues(alpha: 0.1),
             borderRadius: BorderRadius.circular(14),
           ),
           child: Icon(
@@ -165,7 +165,7 @@ class AlertsScreen extends StatelessWidget {
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
               decoration: BoxDecoration(
-                color: isExpired ? Colors.red.withOpacity(0.1) : const Color(0xFFE67E22).withOpacity(0.1),
+                color: isExpired ? Colors.red.withValues(alpha: 0.1) : const Color(0xFFE67E22).withValues(alpha: 0.1),
                 borderRadius: BorderRadius.circular(20),
               ),
               child: Text(
@@ -199,7 +199,7 @@ class AlertsScreen extends StatelessWidget {
             width: 120,
             height: 120,
             decoration: BoxDecoration(
-              color: const Color(0xFF5BA848).withOpacity(0.1),
+              color: const Color(0xFF5BA848).withValues(alpha: 0.1),
               shape: BoxShape.circle,
             ),
             child: const Icon(
