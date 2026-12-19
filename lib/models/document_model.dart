@@ -34,6 +34,12 @@ class DocumentModel extends HiveObject {
   @HiveField(9)
   int priority;
 
+  @HiveField(10)
+  String? extractedText;
+
+  @HiveField(11)
+  String? imageBase64;
+
   DocumentModel({
     required this.id,
     required this.title,
@@ -45,5 +51,7 @@ class DocumentModel extends HiveObject {
     this.documentNumber,
     this.isExpired = false,
     this.priority = 0,
+    this.extractedText,
+    this.imageBase64,
   });
 }

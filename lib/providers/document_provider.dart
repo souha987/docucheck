@@ -126,7 +126,7 @@ class DocumentProvider extends ChangeNotifier {
   Future<void> addDocument(DocumentModel doc) async {
     final box = Hive.box<DocumentModel>('documents');
     await box.put(doc.id, doc);
-    _documents.add(doc);
+    _documents.insert(0, doc);
     notifyListeners();
   }
 

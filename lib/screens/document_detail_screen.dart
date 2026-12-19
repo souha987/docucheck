@@ -1,4 +1,6 @@
+import 'dart:convert';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 import 'package:share_plus/share_plus.dart';
 import '../providers/app_provider.dart';
@@ -27,6 +29,10 @@ class DocumentDetailScreen extends StatelessWidget {
         'low': 'Basse',
         'medium': 'Moyenne',
         'high': 'Haute',
+        'writtenDoc': 'Document écrit (Texte extrait OCR)',
+        'scannedImage': 'Image scannée',
+        'copyText': 'Copier le texte',
+        'copied': 'Texte copié dans le presse-papiers',
       },
       'en': {
         'details': 'Details',
@@ -44,6 +50,10 @@ class DocumentDetailScreen extends StatelessWidget {
         'low': 'Low',
         'medium': 'Medium',
         'high': 'High',
+        'writtenDoc': 'Written document (OCR text)',
+        'scannedImage': 'Scanned image',
+        'copyText': 'Copy text',
+        'copied': 'Text copied to clipboard',
       },
       'ar': {
         'details': 'التفاصيل',
@@ -61,6 +71,10 @@ class DocumentDetailScreen extends StatelessWidget {
         'low': 'منخفضة',
         'medium': 'متوسطة',
         'high': 'عالية',
+        'writtenDoc': 'المستند المكتوب (النص المستخرج)',
+        'scannedImage': 'الصورة الممسوحة',
+        'copyText': 'نسخ النص',
+        'copied': 'تم نسخ النص إلى الحافظة',
       },
     };
     return texts[lang]?[key] ?? texts['fr']![key]!;
@@ -165,8 +179,11 @@ class DocumentDetailScreen extends StatelessWidget {
                 IconButton(
                   icon: const Icon(Icons.share, color: Colors.white),
                   onPressed: () {
+                    final body = document.extractedText != null && document.extractedText!.isNotEmpty
+                        ? '${document.title}\n${document.category}\n${document.documentNumber ?? ''}\n\n${document.extractedText}'
+                        : '${document.title}\n${document.category}\n${document.documentNumber ?? ''}';
                     Share.share(
-                      '${document.title}\n${document.category}\n${document.documentNumber ?? ''}',
+                      body,
                       subject: document.title,
                     );
                   },
@@ -232,6 +249,81 @@ class DocumentDetailScreen extends StatelessWidget {
                       _getPriorityColor(document.priority),
                     ),
                     const SizedBox(height: 24),
+                    // Scanned image
+                    if (document.imageBase64 != null && document.imageBase64!.isNotEmpty) ...[
+                      Text(
+                        _getText('scannedImage', lang),
+                        style: const TextStyle(
+                          fontFamily: 'Montserrat',
+                          fontSize: 16,
+                          fontWeight: FontWeight.w700,
+                          color: Color(0xFF1E5F74),
+                        ),
+                      ),
+                      const SizedBox(height: 12),
+                      ClipRRect(
+                        borderRadius: BorderRadius.circular(14),
+                        child: Image.memory(
+                          base64Decode(document.imageBase64!),
+                          width: double.infinity,
+                          height: 180,
+                          fit: BoxFit.cover,
+                        ),
+                      ),
+                      const SizedBox(height: 24),
+                    ],
+                    // Written document (OCR extracted text)
+                    if (document.extractedText != null && document.extractedText!.isNotEmpty) ...[
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Text(
+                            _getText('writtenDoc', lang),
+                            style: const TextStyle(
+                              fontFamily: 'Montserrat',
+                              fontSize: 16,
+                              fontWeight: FontWeight.w700,
+                              color: Color(0xFF1E5F74),
+                            ),
+                          ),
+                          TextButton.icon(
+                            onPressed: () {
+                              Clipboard.setData(ClipboardData(text: document.extractedText!));
+                              ScaffoldMessenger.of(context).showSnackBar(
+                                SnackBar(
+                                  content: Text(_getText('copied', lang)),
+                                  backgroundColor: const Color(0xFF5BA848),
+                                ),
+                              );
+                            },
+                            icon: const Icon(Icons.copy, size: 18, color: Color(0xFF5BA848)),
+                            label: Text(
+                              _getText('copyText', lang),
+                              style: const TextStyle(color: Color(0xFF5BA848), fontWeight: FontWeight.w600),
+                            ),
+                          ),
+                        ],
+                      ),
+                      const SizedBox(height: 8),
+                      Container(
+                        width: double.infinity,
+                        padding: const EdgeInsets.all(16),
+                        decoration: BoxDecoration(
+                          color: const Color(0xFF5BA848).withOpacity(0.06),
+                          borderRadius: BorderRadius.circular(12),
+                          border: Border.all(color: const Color(0xFF5BA848).withOpacity(0.25)),
+                        ),
+                        child: SelectableText(
+                          document.extractedText!,
+                          style: const TextStyle(
+                            fontSize: 15,
+                            color: Colors.black87,
+                            height: 1.55,
+                          ),
+                        ),
+                      ),
+                      const SizedBox(height: 24),
+                    ],
                     // Notes
                     if (document.notes != null && document.notes!.isNotEmpty) ...[
                       Text(

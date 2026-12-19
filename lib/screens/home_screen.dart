@@ -105,9 +105,9 @@ class _HomeScreenState extends State<HomeScreen> {
                     MaterialPageRoute(builder: (_) => const AddDocumentScreen()),
                   );
                 },
-                icon: const Icon(Icons.add),
+                icon: const Icon(Icons.document_scanner_outlined),
                 label: Text(
-                  lang == 'fr' ? 'Ajouter' : lang == 'en' ? 'Add' : 'إضافة',
+                  lang == 'fr' ? 'Scanner' : lang == 'en' ? 'Scan' : 'مسح',
                   style: const TextStyle(fontFamily: 'Montserrat', fontWeight: FontWeight.w600),
                 ),
               )

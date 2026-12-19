@@ -1,15 +1,20 @@
 # DocuCheck
 
-**Gestion intelligente des documents administratifs** — Application Flutter multiplateforme avec stockage local Hive, gestion multi-utilisateurs, alertes d'expiration, recherche instantanée et support multilingue complet (Français, English, العربية avec mode RTL).
+**Numérisation intelligente de documents par caméra & OCR** — Application Flutter multiplateforme qui permet de scanner un document papier (caméra ou galerie), d'en extraire automatiquement le texte via **OCR** (`Tesseract.js`), de le transformer en un **document écrit éditable** avec pré-remplissage intelligent des métadonnées, et de gérer ses échéances avec alertes, recherche instantanée et support multilingue complet (Français, English, العربية avec mode RTL).
 
 ## Démonstration vidéo
 
-https://github.com/user-attachments/assets/9a5864c4-101b-4aca-ac1b-70762a80e01a
+https://github.com/user-attachments/assets/df4c8210-29fa-42d9-a2a5-a1cbb24c52ed
 
 *(Vidéo source également disponible dans [`docs/demo.mp4`](docs/demo.mp4).)*
 
 ## Fonctionnalités principales
 
+- **Scan Caméra / Galerie & Extraction OCR (Image → Document écrit)**
+  - Capture photo via appareil photo ou import depuis la galerie (`image_picker`)
+  - Extraction automatique du texte par reconnaissance optique de caractères (**OCR** via `Tesseract.js` en FR / EN / AR)
+  - Transformation en **document écrit éditable**, avec pré-remplissage intelligent du titre, numéro de document, date d'expiration et catégorie
+  - Vue détaillée avec aperçu de l'image scannée, texte écrit complet, copie en un clic dans le presse-papiers et partage (`share_plus`)
 - **Authentification complète & Multi-utilisateurs**
   - Inscription, connexion, déconnexion et réinitialisation de mot de passe
   - Compte de démonstration pré-chargé (`demo@docucheck.fr` / `Demo1234!`) + création de nouveaux comptes
@@ -17,23 +22,18 @@ https://github.com/user-attachments/assets/9a5864c4-101b-4aca-ac1b-70762a80e01a
   - Compteurs dynamiques : total des documents, documents expirant bientôt, nombre de catégories
   - Accès rapide aux catégories et liste des documents récents
   - Recherche instantanée par titre, numéro de document ou notes
-- **Gestion complète des documents**
-  - Ajout de documents avec titre, catégorie, numéro, date d'expiration, priorité (`Basse`, `Moyenne`, `Haute`) et notes
-  - Vue détaillée avec statut d'expiration visuel, partage (`share_plus`) et suppression sécurisée
-  - 6 documents de démonstration pré-chargés (dont documents expirés et expirant bientôt)
-- **Catégories personnalisables**
-  - 5 catégories par défaut (`Personnel`, `Scolaire`, `Administratif`, `Factures`, `Médical`)
-  - Création de nouvelles catégories avec choix de couleur et filtrage par catégorie
-- **Alertes d'expiration**
-  - Badge de notification dynamique sur l'onglet Alertes
-  - Séparation claire entre documents **Expirés** et **Expire bientôt** (≤ 30 jours)
-- **Profil utilisateur & Paramètres**
+- **Catégories personnalisables & Alertes d'expiration**
+  - 5 catégories par défaut (`Personnel`, `Scolaire`, `Administratif`, `Factures`, `Médical`) + création avec choix de couleur
+  - Badge de notification dynamique et séparation entre documents **Expirés** et **Expire bientôt** (≤ 30 jours)
+- **Profil utilisateur & Paramètres multilingues (RTL)**
   - Consultation et modification du profil (nom complet, téléphone)
   - Changement de langue à chaud : **Français**, **English**, **العربية** avec bascule automatique **RTL**
 
 ## Stack technique
 
 - **Framework** : Flutter 3.x (Material Design 3)
+- **OCR** : `Tesseract.js` (Web) & `OcrService` avec parseur de métadonnées
+- **Capture d'image** : `image_picker`
 - **State Management** : Provider
 - **Base de données locale** : Hive & Hive Flutter (adaptateurs générés via `build_runner`)
 - **Internationalisation** : `flutter_localizations` + support FR / EN / AR (RTL)

@@ -29,8 +29,19 @@
   <!-- Favicon -->
   <link rel="icon" type="image/png" href="favicon.png"/>
 
-  <title>docucheck</title>
+  <title>DocuCheck</title>
   <link rel="manifest" href="manifest.json">
+  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+  <script>
+    window.docucheckRecognizeText = async function(dataUrl, lang) {
+      if (!window.Tesseract) {
+        throw new Error('OCR engine unavailable');
+      }
+      const tessLang = lang === 'ar' ? 'ara+eng' : (lang === 'en' ? 'eng' : 'fra+eng');
+      const result = await window.Tesseract.recognize(dataUrl, tessLang);
+      return (result && result.data && result.data.text) ? result.data.text.trim() : '';
+    };
+  </script>
 </head>
 <body>
   <!--

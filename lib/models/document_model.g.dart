@@ -27,13 +27,15 @@ class DocumentModelAdapter extends TypeAdapter<DocumentModel> {
       documentNumber: fields[7] as String?,
       isExpired: fields[8] as bool,
       priority: fields[9] as int,
+      extractedText: fields[10] as String?,
+      imageBase64: fields[11] as String?,
     );
   }
 
   @override
   void write(BinaryWriter writer, DocumentModel obj) {
     writer
-      ..writeByte(10)
+      ..writeByte(12)
       ..writeByte(0)
       ..write(obj.id)
       ..writeByte(1)
@@ -53,7 +55,11 @@ class DocumentModelAdapter extends TypeAdapter<DocumentModel> {
       ..writeByte(8)
       ..write(obj.isExpired)
       ..writeByte(9)
-      ..write(obj.priority);
+      ..write(obj.priority)
+      ..writeByte(10)
+      ..write(obj.extractedText)
+      ..writeByte(11)
+      ..write(obj.imageBase64);
   }
 
   @override
