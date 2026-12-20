@@ -2,7 +2,7 @@
 
 [![Flutter CI & GitHub Pages](https://github.com/souha987/docucheck/actions/workflows/ci.yml/badge.svg)](https://github.com/souha987/docucheck/actions/workflows/ci.yml)
 
-🌐 **Démo en ligne (GitHub Pages)** : https://souha987.github.io/docucheck/
+**Démo en ligne (GitHub Pages) :** https://souha987.github.io/docucheck/
 
 **Numérisation intelligente de documents par caméra & OCR** — Application Flutter multiplateforme qui permet de scanner un document papier (caméra ou galerie), d'en extraire automatiquement le texte via **OCR** (`Tesseract.js`), de le transformer en un **document écrit éditable** avec pré-remplissage intelligent des métadonnées, et de gérer ses échéances avec alertes, recherche instantanée et support multilingue complet (Français, English, العربية avec mode RTL).
 
